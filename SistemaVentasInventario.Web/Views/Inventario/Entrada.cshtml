@@ -1,0 +1,10 @@
+@model InventarioEntradaViewModel
+@{ ViewData["Title"] = "Entrada de inventario"; }
+<div class="page-heading"><div><h1>Registrar entrada</h1><p>Incrementa el stock y genera un movimiento trazable.</p></div></div>
+<div class="page-card form-card"><form asp-action="Entrada" method="post">
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+<div class="mb-3"><label asp-for="IdProducto" class="form-label"></label><select asp-for="IdProducto" asp-items="ViewBag.Productos" class="form-select"><option value="">Seleccione...</option></select></div>
+<div class="mb-3"><label asp-for="Cantidad" class="form-label"></label><input asp-for="Cantidad" class="form-control" /></div>
+<div class="mb-4"><label asp-for="Motivo" class="form-label"></label><textarea asp-for="Motivo" class="form-control" rows="3"></textarea></div>
+<button class="btn btn-primary">Registrar entrada</button> <a asp-action="Index" class="btn btn-light">Cancelar</a>
+</form></div>

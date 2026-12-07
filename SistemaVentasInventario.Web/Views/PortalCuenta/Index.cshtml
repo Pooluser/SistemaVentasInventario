@@ -1,0 +1,4 @@
+@model CuentaCliente
+@{ ViewData["Title"] = "Mi cuenta"; }
+<section class="panel form-card"><p class="eyebrow">TU PERFIL</p><h1>Mi cuenta</h1><dl class="details"><dt>Nombre</dt><dd>@Model.Cliente.Nombre</dd><dt>Usuario</dt><dd>@Model.Usuario.NombreUsuario</dd><dt>Email</dt><dd>@Model.Cliente.Email</dd><dt>Teléfono</dt><dd>@Model.Cliente.Telefono</dd><dt>Documento</dt><dd>@(Model.Cliente.Documento ?? "Sin registrar")</dd></dl>
+<p class="muted">Para actualizar tus datos de contacto, comunícate con el vendedor.</p><a class="button" asp-action="Password">Cambiar contraseña</a><a class="button outline" asp-controller="Portal" asp-action="Pedidos">Mis pedidos</a></section>

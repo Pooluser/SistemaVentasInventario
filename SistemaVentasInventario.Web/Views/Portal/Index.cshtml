@@ -1,0 +1,21 @@
+@model CatalogoVM
+@inject IOptions<PortalOptions> Config
+@{ ViewData["Title"] = "Catálogo"; }
+<section class="hero"><div><p class="eyebrow">TU TIENDA, MÁS CERCA</p><h1>Elige. Pide.<br />Recoge en tienda.</h1>
+<p>Encuentra lo que necesitas y sigue tu pedido desde tu cuenta.</p><a class="button light" href="#productos">Explorar productos <span aria-hidden="true">↗</span></a></div>
+<div class="hero-note"><span class="big-number">01 / 03</span><h2>Todo comienza<br />con tu selección.</h2><p>Agrega al carrito y elige cómo pagar.</p><div class="steps"><b>Elige</b><span>Confirma</span><span>Recoge</span></div></div></section>
+<section id="productos"><div class="section-heading"><div><p class="eyebrow">EXPLORA LA TIENDA</p><h2>Nuestros productos</h2></div><span class="muted">Disponibilidad actualizada al confirmar</span></div>
+<form method="get" asp-action="Index" class="filters"><label class="grow">Buscar producto<input name="buscar" value="@Model.Buscar" maxlength="80" placeholder="Nombre o código" type="search" /></label>
+<label>Categoría<select name="categoria"><option value="">Todas las categorías</option>@foreach(var categoria in Model.Categorias) { <option value="@categoria.IdCategoria" selected="@(Model.Categoria == categoria.IdCategoria)">@categoria.Nombre</option> }</select></label>
+<button class="button" type="submit">Buscar</button><a class="plain-link" asp-action="Index">Limpiar</a></form>
+@if(Model.Productos.Count == 0) { <div class="empty"><h3>No encontramos productos</h3><p>Prueba otra búsqueda o categoría.</p></div> }
+<div class="product-grid">@foreach(var p in Model.Productos) {
+<article class="product"><div class="product-art" aria-hidden="true"><span>@(string.IsNullOrEmpty(p.Nombre) ? "P" : p.Nombre[..1].ToUpperInvariant())</span><small>@p.Codigo</small></div>
+<div class="product-info"><span class="eyebrow">@p.Categoria?.Nombre</span><h3>@p.Nombre</h3><div class="product-price"><strong>@PortalTexto.Dinero(p.PrecioVenta)</strong><span class="badge @(p.Stock > 0 ? "good" : "neutral")">@(p.Stock > 0 ? "Disponible" : "Agotado")</span></div>
+@if (p.Stock > 0 && User.IsInRole("Cliente")) {
+<form asp-action="Agregar" method="post"><input type="hidden" name="idProducto" value="@p.IdProducto" /><input type="hidden" name="cantidad" value="1" /><button class="button full" type="submit">Agregar al carrito <span aria-hidden="true">+</span></button></form>
+} else if (p.Stock > 0 && User.Identity?.IsAuthenticated != true) { <a class="button outline full" asp-controller="Account" asp-action="Login">Inicia sesión para comprar</a> }
+else if(p.Stock > 0) { <p class="muted">Vista de la tienda para el personal.</p> } else { <button class="button outline full" disabled>Sin disponibilidad</button> }
+</div></article> }</div>
+<nav class="pagination" aria-label="Páginas del catálogo">@if(Model.Pagina > 1) { <a asp-action="Index" asp-route-pagina="@(Model.Pagina - 1)" asp-route-buscar="@Model.Buscar" asp-route-categoria="@Model.Categoria">← Anterior</a> }
+<span>Página @Model.Pagina de @Model.Paginas</span>@if(Model.Pagina < Model.Paginas) { <a asp-action="Index" asp-route-pagina="@(Model.Pagina + 1)" asp-route-buscar="@Model.Buscar" asp-route-categoria="@Model.Categoria">Siguiente →</a> }</nav></section>

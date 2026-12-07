@@ -1,0 +1,10 @@
+@model ListaPedidosVM
+@{ ViewData["Title"] = "Pedidos web"; }
+<p class="eyebrow">ATENCIÓN AL CLIENTE</p><h1>Pedidos web</h1><p class="lead">Revisa los pagos, prepara los productos y confirma la entrega.</p>
+<form method="get" asp-action="Index" class="filters"><label>Estado del pedido<select name="estado"><option value="">Todos los estados</option>
+@foreach(var estado in new[]{"Pendiente","Confirmado","Preparando","Listo","Entregado","Cancelado","Vencido"}) { <option selected="@(Model.Estado == estado)" value="@estado">@estado</option> }</select></label>
+<label class="check"><input type="checkbox" name="revisarPagos" value="true" checked="@Model.RevisarPagos" /> Pagos por revisar o reembolsar</label><button class="button">Filtrar</button></form>
+<div class="panel table-wrap"><table><thead><tr><th>Pedido / cliente</th><th>Fecha</th><th>Estado</th><th>Pago</th><th>Total</th><th></th></tr></thead><tbody>
+@foreach(var p in Model.Pedidos) { <tr><td><strong>@p.NumeroPedido</strong><small class="block">@p.NombreCliente</small></td><td>@PortalTexto.Fecha(p.Fecha)</td><td><span class="badge">@p.Estado</span></td><td><strong>@PortalTexto.Pago(p.Pago.Estado)</strong><small class="block muted">@PortalTexto.Metodo(p.Pago.Metodo)</small></td><td>@PortalTexto.Dinero(p.Total)</td><td><a asp-action="Detalle" asp-route-id="@p.IdPedido">Gestionar →</a></td></tr> }
+@if(Model.Pedidos.Count == 0) { <tr><td colspan="6">No hay pedidos con estos filtros.</td></tr> }</tbody></table></div>
+<nav class="pagination" aria-label="Páginas de pedidos">@if(Model.Pagina > 1) { <a asp-action="Index" asp-route-pagina="@(Model.Pagina-1)" asp-route-estado="@Model.Estado" asp-route-revisarPagos="@Model.RevisarPagos">← Anterior</a> }<span>Página @Model.Pagina de @Model.Paginas</span>@if(Model.Pagina < Model.Paginas) { <a asp-action="Index" asp-route-pagina="@(Model.Pagina+1)" asp-route-estado="@Model.Estado" asp-route-revisarPagos="@Model.RevisarPagos">Siguiente →</a> }</nav>

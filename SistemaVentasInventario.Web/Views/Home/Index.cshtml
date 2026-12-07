@@ -1,0 +1,27 @@
+@model DashboardViewModel
+@{ ViewData["Title"] = "Dashboard"; }
+<div class="page-heading">
+<div><h1>Dashboard</h1><p>Resumen operativo del sistema.</p></div>
+<a asp-controller="Ventas" asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Nueva venta</a>
+</div>
+<div class="row g-3 mb-4">
+<div class="col-md-6 col-xl-3"><div class="metric-card"><div class="metric-icon"><i class="bi bi-cash-stack"></i></div><div><span>Ventas de hoy</span><strong>@Model.VentasHoy</strong><small>S/ @Model.TotalVentasHoy.ToString("N2")</small></div></div></div>
+<div class="col-md-6 col-xl-3"><div class="metric-card"><div class="metric-icon"><i class="bi bi-box"></i></div><div><span>Productos activos</span><strong>@Model.Productos</strong><small>Catálogo actual</small></div></div></div>
+<div class="col-md-6 col-xl-3"><div class="metric-card"><div class="metric-icon"><i class="bi bi-exclamation-triangle"></i></div><div><span>Bajo stock</span><strong>@Model.ProductosBajoStock</strong><small>Requieren revisión</small></div></div></div>
+<div class="col-md-6 col-xl-3"><div class="metric-card"><div class="metric-icon"><i class="bi bi-people"></i></div><div><span>Clientes</span><strong>@Model.Clientes</strong><small>Activos</small></div></div></div>
+</div>
+<div class="page-card">
+<div class="d-flex justify-content-between align-items-center mb-3"><h2 class="h5 mb-0">Últimas ventas</h2><a asp-controller="Ventas" asp-action="Index" class="btn btn-sm btn-outline-primary">Ver todas</a></div>
+<div class="table-responsive"><table class="table align-middle">
+<thead><tr><th>Número</th><th>Fecha</th><th>Cliente</th><th>Usuario</th><th class="text-end">Total</th><th>Estado</th></tr></thead><tbody>
+@foreach (var v in Model.UltimasVentas)
+{
+<tr>
+<td><a asp-controller="Ventas" asp-action="Details" asp-route-id="@v.IdVenta">@v.NumeroVenta</a></td>
+<td>@v.Fecha.ToString("dd/MM/yyyy HH:mm")</td><td>@(v.Cliente?.Nombre ?? "Público general")</td><td>@v.Usuario?.NombreCompleto</td>
+<td class="text-end">S/ @v.Total.ToString("N2")</td><td><span class="badge @(v.Estado == "Registrada" ? "text-bg-success" : "text-bg-secondary")">@v.Estado</span></td>
+</tr>
+}
+@if (!Model.UltimasVentas.Any()) { <tr><td colspan="6" class="text-center text-muted py-4">Aún no existen ventas registradas.</td></tr> }
+</tbody></table></div>
+</div>

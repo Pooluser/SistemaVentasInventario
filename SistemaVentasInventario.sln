@@ -1,0 +1,30 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.10.12201.205
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SistemaVentasInventario.Web", "SistemaVentasInventario.Web\SistemaVentasInventario.Web.csproj", "{7A253055-4A41-46C5-BF20-58D7AE40A157}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SistemaVentasInventario.Tests", "SistemaVentasInventario.Tests\SistemaVentasInventario.Tests.csproj", "{BCA4C782-A4BC-4D88-B344-6A83BDC779C8}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7A253055-4A41-46C5-BF20-58D7AE40A157}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7A253055-4A41-46C5-BF20-58D7AE40A157}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7A253055-4A41-46C5-BF20-58D7AE40A157}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7A253055-4A41-46C5-BF20-58D7AE40A157}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BCA4C782-A4BC-4D88-B344-6A83BDC779C8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BCA4C782-A4BC-4D88-B344-6A83BDC779C8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BCA4C782-A4BC-4D88-B344-6A83BDC779C8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BCA4C782-A4BC-4D88-B344-6A83BDC779C8}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {D706A2C3-97E2-45C6-BC76-93F4671E0588}
+	EndGlobalSection
+EndGlobal

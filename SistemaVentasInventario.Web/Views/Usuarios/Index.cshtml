@@ -1,0 +1,10 @@
+@model IEnumerable<Usuario>
+@{ ViewData["Title"] = "Usuarios"; }
+<div class="page-heading"><div><h1>Usuarios</h1><p>Seguridad, roles y acceso al sistema.</p></div><a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Nuevo usuario</a></div>
+<div class="page-card"><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Nombre</th><th>Usuario</th><th>Rol</th><th>Estado</th><th>Creación</th><th></th></tr></thead><tbody>
+@foreach (var x in Model)
+{
+<tr><td class="fw-semibold">@x.NombreCompleto</td><td>@x.NombreUsuario</td><td>@x.Rol?.Nombre</td><td><span class="badge @(x.Estado ? "text-bg-success" : "text-bg-secondary")">@(x.Estado ? "Activo" : "Inactivo")</span></td><td>@x.FechaCreacion.ToString("dd/MM/yyyy")</td>
+<td class="text-end"><a asp-action="Edit" asp-route-id="@x.IdUsuario" class="btn btn-sm btn-outline-primary">Editar</a> <a asp-action="ResetPassword" asp-route-id="@x.IdUsuario" class="btn btn-sm btn-outline-secondary">Contraseña</a></td></tr>
+}
+</tbody></table></div></div>

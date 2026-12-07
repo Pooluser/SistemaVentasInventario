@@ -1,0 +1,8 @@
+@model LoginViewModel
+@{ ViewData["Title"] = "Iniciar sesión"; }
+<div class="auth-grid"><section class="auth-message"><p class="eyebrow">BIENVENIDO A TU TIENDA</p><h1>Todo lo que necesitas,<br />en un solo lugar.</h1><p>Compra y consulta tus pedidos desde tu cuenta.</p><a asp-controller="Portal" asp-action="Index">Explorar el catálogo →</a></section>
+<section class="panel auth-card"><h2>Iniciar sesión</h2><p class="muted">Ingresa con tu usuario y contraseña.</p><form asp-controller="Account" asp-action="Login" method="post"><div asp-validation-summary="All" class="validation" role="alert"></div>
+<label asp-for="NombreUsuario">Usuario</label><input asp-for="NombreUsuario" autocomplete="username" required maxlength="50" />
+<label asp-for="Password">Contraseña</label><input asp-for="Password" type="password" autocomplete="current-password" required />
+<label class="check"><input asp-for="Recordarme" /> Mantener mi sesión iniciada</label><button class="button full">Entrar</button></form>
+<p>¿Es tu primera compra? <a asp-controller="PortalCuenta" asp-action="Registro">Crea tu cuenta</a>.</p><small class="muted">Si olvidaste tu contraseña, solicita al administrador que la restablezca.</small></section></div>

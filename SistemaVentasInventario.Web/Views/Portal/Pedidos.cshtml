@@ -1,0 +1,8 @@
+@model ListaPedidosVM
+@{ ViewData["Title"] = "Mis pedidos"; }
+<div class="section-heading"><div><p class="eyebrow">TU HISTORIAL</p><h1>Mis pedidos</h1></div><a class="button outline" asp-action="Index">Nueva compra</a></div>
+@if(Model.Pedidos.Count == 0) { <div class="empty"><h2>Aún no tienes pedidos</h2><p>Tus compras aparecerán aquí cuando confirmes tu primer pedido.</p></div> }
+else { <div class="panel table-wrap"><table><thead><tr><th>Pedido</th><th>Fecha</th><th>Estado</th><th>Pago</th><th>Total</th><th></th></tr></thead><tbody>
+@foreach(var p in Model.Pedidos) { <tr><td><strong>@p.NumeroPedido</strong></td><td>@PortalTexto.Fecha(p.Fecha)</td><td><span class="badge">@p.Estado</span></td><td>@PortalTexto.Pago(p.Pago.Estado)</td><td>@PortalTexto.Dinero(p.Total)</td><td><a asp-action="Pedido" asp-route-id="@p.IdPedido">Ver detalle →</a></td></tr> }
+</tbody></table></div> }
+<nav class="pagination" aria-label="Páginas de pedidos">@if(Model.Pagina > 1) { <a asp-action="Pedidos" asp-route-pagina="@(Model.Pagina-1)">← Anterior</a> }<span>Página @Model.Pagina de @Model.Paginas</span>@if(Model.Pagina < Model.Paginas) { <a asp-action="Pedidos" asp-route-pagina="@(Model.Pagina+1)">Siguiente →</a> }</nav>

@@ -1,0 +1,2 @@
+@model PedidoCliente
+<section class="panel"><h2>Seguimiento del pedido</h2><ol class="timeline">@foreach(var h in Model.Historial.OrderByDescending(x => x.IdHistorialPedido)) { <li><div><strong>@h.Descripcion</strong><small>@PortalTexto.Fecha(h.Fecha) · @h.Actor</small><span class="muted">@h.EstadoPedido · Pago: @PortalTexto.Pago(h.EstadoPago)</span></div></li> }</ol></section>

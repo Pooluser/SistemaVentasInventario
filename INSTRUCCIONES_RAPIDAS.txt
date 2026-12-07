@@ -1,0 +1,12 @@
+INSTRUCCIONES RÁPIDAS — VERSIÓN PARA GITHUB
+
+1. Lee README.md antes de configurar el sistema.
+2. Instala SQL Server y ejecuta BD/BD_SistemaVentasInventario_SQLServer2022.txt sobre una base local de pruebas.
+3. Copia SistemaVentasInventario.Web/appsettings.Development.example.json como appsettings.Development.json.
+4. Ajusta el nombre de tu servidor SQL Server SOLO en ese archivo local (ignorado por Git).
+5. Crea tu propia cuenta inicial usando HERRAMIENTAS/GenerarAdministrador (ver README).
+6. Abre SistemaVentasInventario.sln y restaura paquetes NuGet.
+7. Ejecuta SistemaVentasInventario.Web en entorno Development.
+
+NO se incluyen contraseñas predeterminadas ni datos personales en el repositorio.
+El esquema SQL administrativo no abarca todas las tablas del portal del cliente.

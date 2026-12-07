@@ -1,0 +1,9 @@
+@model List<CuentaCliente>
+@{ ViewData["Title"] = "Cuentas de clientes"; }
+<div class="section-heading"><div><p class="eyebrow">ACCESO AL PORTAL</p><h1>Cuentas de clientes</h1></div><a class="button" asp-action="Vincular">Habilitar cliente existente</a></div>
+<form method="get" asp-action="Cuentas" class="filters"><label class="grow">Buscar por nombre o usuario<input type="search" name="buscar" value="@ViewBag.Buscar" maxlength="80" /></label><button class="button">Buscar</button></form>
+<p class="muted">Se muestran hasta 100 coincidencias. Usa la búsqueda para ubicar una cuenta.</p><div class="panel table-wrap"><table><thead><tr><th>Cliente</th><th>Usuario</th><th>Acceso</th><th>Opciones</th></tr></thead><tbody>
+@foreach(var c in Model) { <tr><td><strong>@c.Cliente.Nombre</strong><small class="block muted">@c.Cliente.Email</small></td><td>@c.Usuario.NombreUsuario</td><td><span class="badge">@(c.Usuario.Estado && c.Cliente.Estado ? "Activo" : "Inactivo")</span></td><td>
+<a asp-controller="Usuarios" asp-action="ResetPassword" asp-route-id="@c.IdUsuario">Restablecer contraseña</a><form asp-action="EstadoCuenta" method="post" data-confirm="¿Cambiar el acceso de este cliente al portal?"><input type="hidden" name="idUsuario" value="@c.IdUsuario" /><input type="hidden" name="activo" value="@((!c.Usuario.Estado).ToString().ToLowerInvariant())" /><button class="link-button">@(c.Usuario.Estado ? "Desactivar acceso" : "Activar acceso")</button></form></td></tr> }
+@if(Model.Count == 0) { <tr><td colspan="4">No hay cuentas con estos filtros.</td></tr> }</tbody></table></div>
+<p class="muted">La ficha del cliente también debe estar activa. Se administra desde Clientes en el sistema interno.</p>

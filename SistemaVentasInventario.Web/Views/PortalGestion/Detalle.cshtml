@@ -1,0 +1,29 @@
+@model PedidoCliente
+@{ ViewData["Title"] = Model.NumeroPedido; var version = Convert.ToBase64String(Model.Version); var cerrado = PortalTexto.Cerrado(Model.Estado); }
+<a asp-action="Index">← Pedidos web</a><div class="section-heading"><div><p class="eyebrow">GESTIÓN DE PEDIDO</p><h1>@Model.NumeroPedido</h1><p class="muted">@PortalTexto.Fecha(Model.Fecha) · @Model.NombreCliente</p></div><span class="badge large">@Model.Estado</span></div>
+<div class="columns"><section><div class="panel"><h2>Contacto del cliente</h2><p><strong>@Model.NombreCliente</strong><br />@Model.Telefono · @Model.Email</p>
+@if(Model.IdVenta.HasValue) { <a asp-controller="Ventas" asp-action="Details" asp-route-id="@Model.IdVenta">Ver venta asociada #@Model.IdVenta</a> }
+@if(Model.Estado == "Pendiente") { <p class="muted">Reserva inicial hasta @PortalTexto.Fecha(Model.ReservaHasta).</p> }
+</div><partial name="~/Views/PortalShared/_ProductosPedido.cshtml" model="Model" /><partial name="~/Views/PortalShared/_Historial.cshtml" model="Model" /></section>
+<aside><section class="panel"><p class="eyebrow">CONTROL DE PAGO</p><h2>@PortalTexto.Metodo(Model.Pago.Metodo)</h2><span class="badge">@PortalTexto.Pago(Model.Pago.Estado)</span><div class="total-row"><span>Importe exacto</span><strong>@PortalTexto.Dinero(Model.Total)</strong></div>
+@if(Model.Pago.ReferenciaCliente != null) { <p>Referencia reportada: <strong>@Model.Pago.ReferenciaCliente</strong></p> }
+@if(Model.Pago.ReferenciaVerificada != null) { <p>Referencia verificada: <strong>@Model.Pago.ReferenciaVerificada</strong></p> }
+@if(Model.Pago.Observacion != null) { <div class="notice warning">@Model.Pago.Observacion</div> }
+@if(!cerrado && (Model.Pago.Estado == "Reportado" || (Model.Pago.Metodo == "ContraEntrega" && Model.Pago.Estado is "Pendiente" or "Rechazado"))) {
+<form asp-action="Accion" method="post" data-confirm="¿Confirmas que recibiste el importe completo? Esta acción registra la venta."><input type="hidden" name="Id" value="@Model.IdPedido" /><input type="hidden" name="Version" value="@version" /><input type="hidden" name="Accion" value="ConfirmarPago" />
+<label>Referencia verificada / recibo de caja<input name="Referencia" maxlength="120" required autocomplete="off" /></label><small class="help">Para transferencias o billeteras, usa fecha + número completo de operación. No reutilices referencias.</small>
+<label class="check"><input type="checkbox" required /> Verifiqué la recepción de @PortalTexto.Dinero(Model.Total) en caja o en la cuenta de la tienda.</label><button class="button full">Confirmar pago recibido</button></form> }
+@if(!cerrado && Model.Pago.Estado == "Reportado") {
+<details class="action-details"><summary>Rechazar reporte</summary><form asp-action="Accion" method="post"><input type="hidden" name="Id" value="@Model.IdPedido" /><input type="hidden" name="Version" value="@version" /><input type="hidden" name="Accion" value="RechazarPago" /><label>Motivo visible para el cliente<textarea name="Nota" maxlength="300" required></textarea></label><button class="button outline danger full">Rechazar reporte de pago</button></form></details> }
+@if(Model.Pago.Estado == "ReembolsoPendiente") {
+<div class="notice warning">La cancelación no devuelve dinero automáticamente. Falta realizar el reembolso al cliente.</div>
+@if(User.IsInRole("Administrador")) { <form asp-action="Accion" method="post" data-confirm="¿El dinero ya fue devuelto al cliente?"><input type="hidden" name="Id" value="@Model.IdPedido" /><input type="hidden" name="Version" value="@version" /><input type="hidden" name="Accion" value="Reembolsar" /><label>Referencia de devolución<input name="Referencia" maxlength="120" required /></label><button class="button full">Confirmar reembolso realizado</button></form> } }
+@if(Model.Pago.Estado == "Reembolsado") { <p>Devolución registrada: @Model.Pago.ReferenciaReembolso</p> }
+</section>
+@if(!cerrado) { <section class="panel"><h2>Atención del pedido</h2>
+@{ var accion = Model.Estado switch { "Pendiente" when Model.Pago.Metodo == "ContraEntrega" => "Confirmar", "Confirmado" => "Preparar", "Preparando" => "Listo", "Listo" when Model.Pago.Estado == "Confirmado" => "Entregar", _ => "" }; var etiqueta = accion switch { "Confirmar" => "Aceptar pedido", "Preparar" => "Iniciar preparación", "Listo" => "Marcar listo para recoger", "Entregar" => "Confirmar entrega al cliente", _ => "" }; }
+@if(accion != "") { <form asp-action="Accion" method="post" data-confirm="¿Actualizar el estado del pedido?"><input type="hidden" name="Id" value="@Model.IdPedido" /><input type="hidden" name="Version" value="@version" /><input type="hidden" name="Accion" value="@accion" /><button class="button full">@etiqueta</button></form> }
+else { <p class="muted">Completa la revisión o confirmación del pago para continuar.</p> }
+@if(Model.Pago.Estado != "Reportado" && (Model.Pago.Estado != "Confirmado" || User.IsInRole("Administrador"))) {
+<details class="action-details"><summary>Cancelar pedido</summary><form asp-action="Accion" method="post" data-confirm="¿Cancelar el pedido y devolver el stock? Si está pagado, quedará pendiente reembolsar al cliente."><input type="hidden" name="Id" value="@Model.IdPedido" /><input type="hidden" name="Version" value="@version" /><input type="hidden" name="Accion" value="Cancelar" /><label>Motivo visible para el cliente<textarea name="Nota" maxlength="250" required></textarea></label><button class="button outline danger full">Cancelar pedido</button></form></details> }
+</section> }</aside></div>

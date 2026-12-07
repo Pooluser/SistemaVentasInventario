@@ -1,0 +1,38 @@
+# Visual Studio / .NET
+.vs/
+[Bb]in/
+[Oo]bj/
+TestResults/
+*.user
+*.suo
+*.log
+*.cache
+*.pdb
+
+# Secrets and developer-specific configuration
+**/appsettings.Development.json
+**/appsettings.Production.json
+**/appsettings.*.local.json
+**/appsettings.*.secrets.json
+**/secrets.json
+**/credentials.json
+*.pfx
+*.p12
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+
+# Databases and backups
+*.bak
+*.mdf
+*.ldf
+*.db
+*.db-shm
+*.db-wal
+
+# Tool and temporary files
+.DS_Store
+Thumbs.db
+*.tmp

@@ -1,0 +1,9 @@
+@model IEnumerable<Producto>
+@{ ViewData["Title"] = "Productos bajo stock"; }
+<div class="page-heading"><div><h1>Productos con bajo stock</h1><p>Productos cuyo stock es menor o igual al mínimo configurado.</p></div><a asp-action="Ventas" class="btn btn-light">Reporte de ventas</a></div>
+<div class="page-card"><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Código</th><th>Producto</th><th>Categoría</th><th class="text-center">Stock</th><th class="text-center">Mínimo</th></tr></thead><tbody>
+@foreach (var x in Model)
+{
+<tr><td>@x.Codigo</td><td class="fw-semibold">@x.Nombre</td><td>@x.Categoria?.Nombre</td><td class="text-center"><span class="badge text-bg-warning">@x.Stock</span></td><td class="text-center">@x.StockMinimo</td></tr>
+}
+</tbody></table></div></div>

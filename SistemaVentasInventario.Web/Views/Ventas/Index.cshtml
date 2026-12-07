@@ -1,0 +1,11 @@
+@model IEnumerable<Venta>
+@{ ViewData["Title"] = "Ventas"; }
+<div class="page-heading"><div><h1>Ventas</h1><p>Registro de operaciones comerciales.</p></div><a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Nueva venta</a></div>
+<div class="page-card">
+<form method="get" class="row g-2 mb-3"><div class="col-sm-6"><input name="q" value="@ViewBag.Q" class="form-control" placeholder="Número o cliente..." /></div><div class="col-auto"><button class="btn btn-outline-secondary">Buscar</button></div></form>
+<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Número</th><th>Fecha</th><th>Cliente</th><th>Usuario</th><th class="text-end">Total</th><th>Estado</th><th></th></tr></thead><tbody>
+@foreach (var x in Model)
+{
+<tr><td class="fw-semibold">@x.NumeroVenta</td><td>@x.Fecha.ToString("dd/MM/yyyy HH:mm")</td><td>@(x.Cliente?.Nombre ?? "Público general")</td><td>@x.Usuario?.NombreCompleto</td><td class="text-end">S/ @x.Total.ToString("N2")</td><td><span class="badge @(x.Estado == "Registrada" ? "text-bg-success" : "text-bg-secondary")">@x.Estado</span></td><td class="text-end"><a asp-action="Details" asp-route-id="@x.IdVenta" class="btn btn-sm btn-outline-primary">Ver</a></td></tr>
+}
+</tbody></table></div></div>

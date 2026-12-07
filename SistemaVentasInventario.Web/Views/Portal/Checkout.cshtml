@@ -1,0 +1,13 @@
+@model CheckoutVM
+@inject IOptions<PortalOptions> Config
+@{ ViewData["Title"] = "Confirmar pedido"; }
+<p class="eyebrow">ÚLTIMO PASO</p><h1>Confirma tu pedido</h1><p class="lead">Revisa tus productos y elige el método de pago.</p>
+<div asp-validation-summary="All" class="validation" role="alert"></div>
+<div class="columns"><section><div class="panel"><h2>Datos de contacto</h2><p><strong>@Model.Cliente.Nombre</strong><br />@Model.Cliente.Telefono · @Model.Cliente.Email</p><p class="muted">Para corregir estos datos, contacta al vendedor.</p><div class="notice">@Config.Value.Recojo</div></div>
+<form asp-action="Checkout" method="post" class="panel"><input asp-for="ClaveCheckout" type="hidden" /><input asp-for="Huella" type="hidden" /><h2>¿Cómo quieres pagar?</h2>
+@foreach(var metodo in Model.Metodos) {
+<label class="payment-option" for="metodo-@metodo.Codigo"><input asp-for="Metodo" id="metodo-@metodo.Codigo" type="radio" value="@metodo.Codigo" required /><span><strong>@metodo.Nombre</strong><small>@(metodo.Codigo == "ContraEntrega" ? "Paga al recoger tu pedido." : "Recibirás las instrucciones al confirmar. El vendedor verificará el abono.")</small></span></label> }
+<p class="muted">El precio final es @PortalTexto.Dinero(Model.Carrito.Total). La reserva inicial dura @Config.Value.HorasReserva horas.</p>
+<button class="button full" type="submit" disabled="@(!Model.Carrito.Disponible)">Crear pedido · @PortalTexto.Dinero(Model.Carrito.Total)</button><p><a asp-action="Carrito">Volver al carrito</a> · <a asp-action="Pedidos">Revisar mis pedidos</a></p></form></section>
+<aside class="panel summary"><p class="eyebrow">RESUMEN DEL PEDIDO</p>@foreach(var i in Model.Carrito.Items) { <div class="order-line"><div><strong>@i.Producto.Nombre</strong><small>@i.Cantidad × @PortalTexto.Dinero(i.Producto.PrecioVenta)</small></div><b>@PortalTexto.Dinero(i.Cantidad * i.Producto.PrecioVenta)</b></div> }
+<div class="total-row"><span>Total a pagar</span><strong>@PortalTexto.Dinero(Model.Carrito.Total)</strong></div><small class="muted">El total usa los precios de venta del catálogo. Sin cargo de envío: recojo en tienda.</small></aside></div>

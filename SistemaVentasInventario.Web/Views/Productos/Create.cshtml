@@ -1,0 +1,17 @@
+@model Producto
+@{ ViewData["Title"] = "Nuevo producto"; }
+<div class="page-heading"><div><h1>Nuevo producto</h1><p>Registre un producto y su stock inicial.</p></div></div>
+<div class="page-card form-card"><form asp-action="Create" method="post">
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+<div class="row g-3">
+<div class="col-md-4"><label asp-for="Codigo" class="form-label"></label><input asp-for="Codigo" class="form-control" /><span asp-validation-for="Codigo" class="text-danger small"></span></div>
+<div class="col-md-8"><label asp-for="Nombre" class="form-label"></label><input asp-for="Nombre" class="form-control" /><span asp-validation-for="Nombre" class="text-danger small"></span></div>
+<div class="col-md-6"><label asp-for="IdCategoria" class="form-label">Categoría</label><select asp-for="IdCategoria" asp-items="ViewBag.Categorias" class="form-select"><option value="">Seleccione...</option></select></div>
+<div class="col-md-3"><label asp-for="PrecioCompra" class="form-label"></label><input asp-for="PrecioCompra" class="form-control" /></div>
+<div class="col-md-3"><label asp-for="PrecioVenta" class="form-label"></label><input asp-for="PrecioVenta" class="form-control" /></div>
+<div class="col-md-3"><label asp-for="Stock" class="form-label"></label><input asp-for="Stock" class="form-control" /></div>
+<div class="col-md-3"><label asp-for="StockMinimo" class="form-label"></label><input asp-for="StockMinimo" class="form-control" /></div>
+<div class="col-12"><div class="form-check"><input asp-for="Estado" class="form-check-input" /><label asp-for="Estado" class="form-check-label">Producto activo</label></div></div>
+</div>
+<div class="mt-4"><button class="btn btn-primary">Guardar</button> <a asp-action="Index" class="btn btn-light">Cancelar</a></div>
+</form></div>

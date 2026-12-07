@@ -1,0 +1,25 @@
+@model Venta
+@{ ViewData["Title"] = "Detalle de venta"; }
+<div class="page-heading">
+<div><h1>@Model.NumeroVenta</h1><p>Detalle de la operación registrada.</p></div>
+<div class="d-flex gap-2"><a asp-action="Index" class="btn btn-light">Volver</a>
+@if (User.IsInRole("Administrador") && Model.Estado == "Registrada")
+{
+<form asp-action="Anular" asp-route-id="@Model.IdVenta" method="post" onsubmit="return confirm('¿Anular la venta y devolver el stock?');"><button class="btn btn-outline-danger">Anular venta</button></form>
+}
+</div></div>
+<div class="row g-3">
+<div class="col-lg-8"><div class="page-card"><h2 class="h5 mb-3">Productos</h2><div class="table-responsive"><table class="table">
+<thead><tr><th>Producto</th><th class="text-center">Cant.</th><th class="text-end">P. unitario</th><th class="text-end">Subtotal</th></tr></thead><tbody>
+@foreach (var d in Model.Detalles)
+{
+<tr><td><strong>@d.Producto?.Nombre</strong><div class="small text-muted">@d.Producto?.Codigo</div></td><td class="text-center">@d.Cantidad</td><td class="text-end">S/ @d.PrecioUnitario.ToString("N2")</td><td class="text-end">S/ @d.Subtotal.ToString("N2")</td></tr>
+}
+</tbody><tfoot><tr><th colspan="3" class="text-end">Total</th><th class="text-end fs-5">S/ @Model.Total.ToString("N2")</th></tr></tfoot></table></div></div></div>
+<div class="col-lg-4"><div class="page-card"><h2 class="h5 mb-3">Información</h2><dl class="row mb-0">
+<dt class="col-5">Fecha</dt><dd class="col-7">@Model.Fecha.ToString("dd/MM/yyyy HH:mm")</dd>
+<dt class="col-5">Cliente</dt><dd class="col-7">@(Model.Cliente?.Nombre ?? "Público general")</dd>
+<dt class="col-5">Usuario</dt><dd class="col-7">@Model.Usuario?.NombreCompleto</dd>
+<dt class="col-5">Estado</dt><dd class="col-7"><span class="badge @(Model.Estado == "Registrada" ? "text-bg-success" : "text-bg-secondary")">@Model.Estado</span></dd>
+<dt class="col-5">Observación</dt><dd class="col-7">@(Model.Observacion ?? "-")</dd>
+</dl></div></div></div>

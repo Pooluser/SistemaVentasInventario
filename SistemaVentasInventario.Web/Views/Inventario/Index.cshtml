@@ -1,0 +1,13 @@
+@model IEnumerable<MovimientoInventario>
+@{ ViewData["Title"] = "Inventario"; }
+<div class="page-heading"><div><h1>Movimientos de inventario</h1><p>Kardex simplificado de entradas y salidas.</p></div>
+@if (User.IsInRole("Administrador")) { <a asp-action="Entrada" class="btn btn-primary"><i class="bi bi-box-arrow-in-down"></i> Registrar entrada</a> }</div>
+<div class="page-card">
+<form method="get" class="row g-2 mb-3"><div class="col-md-6"><select name="producto" asp-items="ViewBag.Productos" class="form-select"><option value="">Todos los productos</option></select></div><div class="col-auto"><button class="btn btn-outline-secondary">Filtrar</button></div></form>
+<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Fecha</th><th>Producto</th><th>Tipo</th><th class="text-center">Cantidad</th><th class="text-center">Anterior</th><th class="text-center">Nuevo</th><th>Motivo</th><th>Usuario</th></tr></thead><tbody>
+@foreach (var x in Model)
+{
+<tr><td>@x.Fecha.ToString("dd/MM/yyyy HH:mm")</td><td class="fw-semibold">@x.Producto?.Nombre</td><td><span class="badge @(x.TipoMovimiento == "Entrada" ? "text-bg-success" : "text-bg-primary")">@x.TipoMovimiento</span></td>
+<td class="text-center">@x.Cantidad</td><td class="text-center">@x.StockAnterior</td><td class="text-center">@x.StockNuevo</td><td>@x.Motivo</td><td>@x.Usuario?.NombreCompleto</td></tr>
+}
+</tbody></table></div></div>

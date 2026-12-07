@@ -1,0 +1,20 @@
+@model IEnumerable<Producto>
+@{ ViewData["Title"] = "Productos"; }
+<div class="page-heading"><div><h1>Productos</h1><p>Catálogo, precios y existencias actuales.</p></div>
+@if (User.IsInRole("Administrador")) { <a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Nuevo producto</a> }</div>
+<div class="page-card">
+<form method="get" class="row g-2 mb-3">
+<div class="col-md-5"><input name="q" value="@ViewBag.Q" class="form-control" placeholder="Código o nombre..." /></div>
+<div class="col-md-4"><select name="categoria" asp-items="ViewBag.Categorias" class="form-select"><option value="">Todas las categorías</option></select></div>
+<div class="col-auto"><button class="btn btn-outline-secondary">Filtrar</button></div></form>
+<div class="table-responsive"><table class="table align-middle">
+<thead><tr><th>Código</th><th>Producto</th><th>Categoría</th><th class="text-end">Compra</th><th class="text-end">Venta</th><th class="text-center">Stock</th><th>Estado</th><th></th></tr></thead><tbody>
+@foreach (var x in Model)
+{
+var bajo = x.Stock <= x.StockMinimo;
+<tr><td>@x.Codigo</td><td class="fw-semibold">@x.Nombre</td><td>@x.Categoria?.Nombre</td><td class="text-end">S/ @x.PrecioCompra.ToString("N2")</td><td class="text-end">S/ @x.PrecioVenta.ToString("N2")</td>
+<td class="text-center"><span class="badge @(bajo ? "text-bg-warning" : "text-bg-light")">@x.Stock</span></td>
+<td><span class="badge @(x.Estado ? "text-bg-success" : "text-bg-secondary")">@(x.Estado ? "Activo" : "Inactivo")</span></td>
+<td class="text-end">@if (User.IsInRole("Administrador")) { <a asp-action="Edit" asp-route-id="@x.IdProducto" class="btn btn-sm btn-outline-primary">Editar</a> <form asp-action="Toggle" asp-route-id="@x.IdProducto" method="post" class="d-inline"><button class="btn btn-sm btn-outline-secondary">@(x.Estado ? "Desactivar" : "Activar")</button></form> }</td></tr>
+}
+</tbody></table></div></div>

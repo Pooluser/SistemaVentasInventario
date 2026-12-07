@@ -1,0 +1,97 @@
+@model VentaCreateViewModel
+@using System.Text.Json
+@{
+    ViewData["Title"] = "Nueva venta";
+    var jsonProductos = JsonSerializer.Serialize(Model.ProductosDisponibles, new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase });
+    var jsonDetalle = JsonSerializer.Serialize(Model.Detalles, new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase });
+}
+<div class="page-heading"><div><h1>Nueva venta</h1><p>Seleccione cliente y productos. El stock se descuenta al confirmar.</p></div></div>
+
+<form asp-action="Create" method="post" id="ventaForm">
+@if (!ViewData.ModelState.IsValid)
+{
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+}
+<div class="page-card mb-3">
+<div class="row g-3">
+<div class="col-md-8"><label asp-for="IdCliente" class="form-label"></label><select asp-for="IdCliente" asp-items="ViewBag.Clientes" class="form-select"><option value="">Público general</option></select></div>
+<div class="col-md-4"><label asp-for="Observacion" class="form-label"></label><input asp-for="Observacion" class="form-control" placeholder="Opcional" /></div>
+</div></div>
+
+<div class="page-card">
+<div class="d-flex justify-content-between align-items-center mb-3"><h2 class="h5 mb-0">Detalle de productos</h2><button type="button" class="btn btn-sm btn-outline-primary" id="btnAgregar"><i class="bi bi-plus-lg"></i> Agregar producto</button></div>
+<div class="table-responsive">
+<table class="table align-middle" id="tablaDetalle">
+<thead><tr><th style="min-width:280px">Producto</th><th class="text-end">Precio</th><th style="width:130px">Cantidad</th><th class="text-end">Subtotal</th><th style="width:55px"></th></tr></thead>
+<tbody></tbody>
+<tfoot><tr><th colspan="3" class="text-end">TOTAL</th><th class="text-end fs-5" id="totalVenta">S/ 0.00</th><th></th></tr></tfoot>
+</table></div>
+<div class="d-flex justify-content-end gap-2"><a asp-action="Index" class="btn btn-light">Cancelar</a><button class="btn btn-primary" type="submit"><i class="bi bi-check2-circle"></i> Registrar venta</button></div>
+</div></form>
+
+@section Scripts {
+<script>
+const productos = @Html.Raw(jsonProductos);
+const detalleInicial = @Html.Raw(jsonDetalle);
+const tbody = document.querySelector('#tablaDetalle tbody');
+function money(v) { return 'S/ ' + Number(v).toFixed(2); }
+
+function crearFila(idProducto = 0, cantidad = 1) {
+    const tr = document.createElement('tr');
+    const tdProducto = document.createElement('td');
+    const select = document.createElement('select');
+    select.className = 'form-select producto-select';
+    const base = document.createElement('option');
+    base.value = ''; base.textContent = 'Seleccione un producto...'; select.appendChild(base);
+    productos.forEach(p => {
+        const op = document.createElement('option');
+        op.value = p.idProducto;
+        op.textContent = `${p.codigo} - ${p.nombre} (Stock: ${p.stock})`;
+        if (p.idProducto === idProducto) op.selected = true;
+        select.appendChild(op);
+    });
+    tdProducto.appendChild(select);
+
+    const tdPrecio = document.createElement('td'); tdPrecio.className = 'text-end precio';
+    const tdCantidad = document.createElement('td');
+    const input = document.createElement('input');
+    input.type = 'number'; input.min = '1'; input.value = cantidad || 1; input.className = 'form-control cantidad';
+    tdCantidad.appendChild(input);
+    const tdSubtotal = document.createElement('td'); tdSubtotal.className = 'text-end subtotal fw-semibold';
+    const tdDelete = document.createElement('td');
+    const btn = document.createElement('button'); btn.type='button'; btn.className='btn btn-sm btn-outline-danger'; btn.innerHTML='<i class="bi bi-trash"></i>';
+    btn.addEventListener('click', () => { tr.remove(); renumerar(); calcular(); });
+    tdDelete.appendChild(btn);
+
+    tr.append(tdProducto, tdPrecio, tdCantidad, tdSubtotal, tdDelete);
+    tbody.appendChild(tr);
+    select.addEventListener('change', calcular);
+    input.addEventListener('input', calcular);
+    renumerar(); calcular();
+}
+function renumerar() {
+    [...tbody.querySelectorAll('tr')].forEach((tr, i) => {
+        tr.querySelector('.producto-select').name = `Detalles[${i}].IdProducto`;
+        tr.querySelector('.cantidad').name = `Detalles[${i}].Cantidad`;
+    });
+}
+function calcular() {
+    let total=0;
+    tbody.querySelectorAll('tr').forEach(tr => {
+        const id = Number(tr.querySelector('.producto-select').value);
+        const cantidad = Number(tr.querySelector('.cantidad').value || 0);
+        const p = productos.find(x => x.idProducto === id);
+        const precio = p ? p.precioVenta : 0;
+        const sub = precio * cantidad;
+        tr.querySelector('.precio').textContent = money(precio);
+        tr.querySelector('.subtotal').textContent = money(sub);
+        total += sub;
+    });
+    document.getElementById('totalVenta').textContent = money(total);
+}
+document.getElementById('btnAgregar').addEventListener('click', () => crearFila());
+if (detalleInicial.length) detalleInicial.forEach(x => crearFila(x.idProducto, x.cantidad));
+else crearFila();
+document.getElementById('ventaForm').addEventListener('submit', renumerar);
+</script>
+}

@@ -1,0 +1,6 @@
+@{ ViewData["Title"] = "Inicio"; }
+<section class="section-heading"><div><p class="eyebrow">CENTRO DE GESTIÓN</p><h1>Hola, @User.FindFirstValue(ClaimTypes.GivenName)</h1><p class="lead">Administra tu tienda y atiende las compras de tus clientes.</p></div></section>
+<div class="hub-grid"><a class="panel hub" asp-controller="Home" asp-action="Index"><span class="eyebrow">01 / OPERACIÓN</span><h2>Sistema interno</h2><p>Ventas presenciales, productos, clientes, inventario y reportes.</p><b>Ir al sistema →</b></a>
+<a class="panel hub highlight" asp-controller="PortalGestion" asp-action="Index"><span class="eyebrow">02 / TIENDA EN LÍNEA</span><h2>Pedidos web</h2><p>Verifica pagos y sigue la preparación de cada pedido hasta su entrega.</p><b>Atender pedidos →</b></a>
+@if(User.IsInRole("Administrador")) { <a class="panel hub" asp-controller="PortalGestion" asp-action="Cuentas"><span class="eyebrow">03 / CLIENTES</span><h2>Cuentas de clientes</h2><p>Habilita el acceso de clientes existentes y gestiona sus cuentas.</p><b>Gestionar accesos →</b></a> }</div>
+<div class="notice">Para revisar abonos pendientes, abre <a asp-controller="PortalGestion" asp-action="Index" asp-route-revisarPagos="true">pagos por revisar</a>.</div>

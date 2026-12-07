@@ -1,0 +1,16 @@
+@model CarritoVM
+@{ ViewData["Title"] = "Mi carrito"; }
+<div class="section-heading"><div><p class="eyebrow">TU SELECCIÓN</p><h1>Mi carrito</h1></div><a class="plain-link" asp-action="Index">Seguir comprando →</a></div>
+@if(Model.Items.Count == 0) { <div class="empty"><h2>Tu carrito está vacío</h2><p>Descubre los productos disponibles y agrega tus favoritos.</p><a class="button" asp-action="Index">Explorar catálogo</a></div> }
+else {
+<div class="columns"><section class="panel"><div class="table-wrap"><table><thead><tr><th>Producto</th><th>Precio</th><th>Cantidad</th><th>Subtotal</th></tr></thead><tbody>
+@foreach(var i in Model.Items) { var disponible = i.Producto.Estado && i.Producto.Categoria?.Estado == true;
+<tr><td><strong>@i.Producto.Nombre</strong><small class="muted block">@i.Producto.Codigo · Stock: @i.Producto.Stock</small>
+@if(!disponible || i.Producto.Stock < i.Cantidad) { <small class="text-danger">Revisa la disponibilidad.</small> }
+<form asp-action="Actualizar" method="post"><input type="hidden" name="idProducto" value="@i.IdProducto" /><input type="hidden" name="cantidad" value="0" /><button class="link-button danger" type="submit">Quitar</button></form></td>
+<td>@PortalTexto.Dinero(i.Producto.PrecioVenta)</td><td>
+@if(disponible && i.Producto.Stock > 0) { <form class="quantity" asp-action="Actualizar" method="post"><input type="hidden" name="idProducto" value="@i.IdProducto" /><input aria-label="Cantidad de @i.Producto.Nombre" name="cantidad" type="number" min="1" max="@(Math.Min(999, i.Producto.Stock))" value="@i.Cantidad" required /><button class="button outline small" type="submit">Guardar</button></form> }
+else { <span>@i.Cantidad</span> }
+</td><td><strong>@PortalTexto.Dinero(i.Cantidad * i.Producto.PrecioVenta)</strong></td></tr> }</tbody></table></div></section>
+<aside class="panel summary"><p class="eyebrow">RESUMEN</p><h2>Tu compra</h2><div class="total-row"><span>Total</span><strong>@PortalTexto.Dinero(Model.Total)</strong></div><p class="muted">Recojo en tienda. El stock se reserva al confirmar el pedido.</p>
+@if(Model.Disponible) { <a class="button full" asp-action="Checkout">Continuar con el pedido</a> } else { <div class="notice warning">Actualiza o retira los productos no disponibles para continuar.</div> }</aside></div> }

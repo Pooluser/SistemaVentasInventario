@@ -1,0 +1,13 @@
+@inject IOptions<PortalOptions> Config
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>@ViewData["Title"] · Gestión</title><link rel="stylesheet" href="~/css/portal.css" asp-append-version="true" />
+<script src="~/js/portal.js" asp-append-version="true" defer></script></head>
+<body class="portal"><a class="skip" href="#contenido">Ir al contenido</a>
+<div class="topline"><div class="wrap">@Config.Value.NombreTienda <span>Gestión · @User.FindFirstValue(ClaimTypes.Role)</span></div></div>
+<header class="header"><div class="wrap nav"><a class="brand" asp-controller="Inicio" asp-action="Index"><span class="brand-mark" aria-hidden="true">S</span>Centro de gestión</a>
+<nav aria-label="Gestión"><a asp-controller="Home" asp-action="Index">Sistema interno</a><a asp-controller="PortalGestion" asp-action="Index">Pedidos web</a>
+@if(User.IsInRole("Administrador")) { <a asp-controller="PortalGestion" asp-action="Cuentas">Cuentas de clientes</a> }
+<a asp-controller="Portal" asp-action="Index">Ver tienda</a><form asp-controller="Account" asp-action="Logout" method="post"><button class="link-button">Salir</button></form>
+</nav></div></header><main id="contenido" class="wrap main"><partial name="~/Views/PortalShared/_Avisos.cshtml" />@RenderBody()</main>
+<footer class="footer"><div class="wrap"><span>Sesión: @User.FindFirstValue(ClaimTypes.GivenName)</span><small>Pedidos y pagos · Hora de Perú</small></div></footer>
+@await RenderSectionAsync("Scripts", required: false)</body></html>

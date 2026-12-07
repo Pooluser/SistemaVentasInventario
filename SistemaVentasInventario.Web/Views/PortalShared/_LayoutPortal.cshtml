@@ -1,0 +1,23 @@
+@inject IOptions<PortalOptions> Config
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>@ViewData["Title"] · @Config.Value.NombreTienda</title>
+<link rel="stylesheet" href="~/css/portal.css" asp-append-version="true" />
+<script src="~/js/portal.js" asp-append-version="true" defer></script></head>
+<body class="portal"><a class="skip" href="#contenido">Ir al contenido</a>
+<div class="topline"><div class="wrap">Compra en línea · Recoge en tienda <span>Precios en soles</span></div></div>
+<header class="header"><div class="wrap nav">
+<a class="brand" asp-controller="Portal" asp-action="Index"><span class="brand-mark" aria-hidden="true">S</span>@Config.Value.NombreTienda</a>
+<nav aria-label="Navegación principal"><a asp-controller="Portal" asp-action="Index">Catálogo</a>
+@if (User.IsInRole("Cliente")) {
+<a asp-controller="Portal" asp-action="Carrito">Carrito</a><a asp-controller="Portal" asp-action="Pedidos">Mis pedidos</a><a asp-controller="PortalCuenta" asp-action="Index">Mi cuenta</a>
+} else if (User.Identity?.IsAuthenticated == true) { <a asp-controller="Inicio" asp-action="Index">Panel de gestión</a> }
+@if (User.Identity?.IsAuthenticated == true) {
+<form asp-controller="Account" asp-action="Logout" method="post"><button class="link-button" type="submit">Salir</button></form>
+} else { <a asp-controller="Account" asp-action="Login">Iniciar sesión</a><a class="button small" asp-controller="PortalCuenta" asp-action="Registro">Crear cuenta</a> }
+</nav></div></header>
+<main id="contenido" class="wrap main"><partial name="~/Views/PortalShared/_Avisos.cshtml" />@RenderBody()</main>
+<footer class="footer"><div class="wrap"><strong>@Config.Value.NombreTienda</strong><span>@Config.Value.Recojo</span><small>Horario mostrado en hora de Perú · UTC-5</small></div></footer>
+@await RenderSectionAsync("Scripts", required: false)
+</body></html>

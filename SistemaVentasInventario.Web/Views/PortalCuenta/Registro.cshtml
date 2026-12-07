@@ -1,0 +1,9 @@
+@model RegistroClienteVM
+@{ ViewData["Title"] = "Crear cuenta"; }
+<section class="panel form-card"><p class="eyebrow">COMIENZA A COMPRAR</p><h1>Crea tu cuenta</h1><p class="muted">Tus pedidos y pagos, en un mismo lugar.</p>
+<form asp-action="Registro" method="post"><div asp-validation-summary="All" class="validation" role="alert"></div>
+<label asp-for="Nombre"></label><input asp-for="Nombre" autocomplete="name" maxlength="100" required />
+<div class="form-grid"><div><label asp-for="Email"></label><input asp-for="Email" type="email" autocomplete="email" maxlength="120" required /></div><div><label asp-for="Telefono"></label><input asp-for="Telefono" type="tel" autocomplete="tel" maxlength="20" required /></div></div>
+<label asp-for="Documento">Documento (opcional)</label><input asp-for="Documento" maxlength="20" /><small class="help">Si ya tienes una ficha en la tienda, solicita al administrador que habilite tu acceso.</small>
+<label asp-for="Usuario"></label><input asp-for="Usuario" autocomplete="username" minlength="3" maxlength="50" pattern="[A-Za-z0-9._-]+" required /><small class="help">Usa letras, números, punto, guion o guion bajo.</small>
+<div class="form-grid"><div><label asp-for="Password"></label><input asp-for="Password" autocomplete="new-password" type="password" minlength="10" maxlength="100" required /></div><div><label asp-for="ConfirmarPassword"></label><input asp-for="ConfirmarPassword" autocomplete="new-password" type="password" minlength="10" maxlength="100" required /></div></div><small class="help">Usa una contraseña de al menos 10 caracteres.</small><button class="button full">Crear mi cuenta</button></form><p>¿Ya tienes cuenta? <a asp-controller="Account" asp-action="Login">Inicia sesión</a>.</p></section>

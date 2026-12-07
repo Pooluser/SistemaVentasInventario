@@ -1,0 +1,21 @@
+@model PedidoCliente
+@{ ViewData["Title"] = Model.NumeroPedido; var version = Convert.ToBase64String(Model.Version); var vencido = Model.Estado == "Pendiente" && Model.ReservaHasta <= DateTime.UtcNow && Model.Pago.Estado is "Pendiente" or "Rechazado"; }
+<a class="plain-link" asp-action="Pedidos">← Mis pedidos</a><div class="section-heading"><div><p class="eyebrow">DETALLE DE COMPRA</p><h1>@Model.NumeroPedido</h1><p class="muted">Creado el @PortalTexto.Fecha(Model.Fecha)</p></div><span class="badge large">@Model.Estado</span></div>
+<div class="columns"><section><partial name="~/Views/PortalShared/_ProductosPedido.cshtml" model="Model" /><partial name="~/Views/PortalShared/_Historial.cshtml" model="Model" /></section>
+<aside><section class="panel"><p class="eyebrow">PAGO DEL PEDIDO</p><h2>@PortalTexto.Metodo(Model.Pago.Metodo)</h2><span class="badge">@PortalTexto.Pago(Model.Pago.Estado)</span><div class="total-row"><span>Importe</span><strong>@PortalTexto.Dinero(Model.Pago.Importe)</strong></div>
+@if(!PortalTexto.Cerrado(Model.Estado) && !vencido && Model.Pago.Estado is "Pendiente" or "Rechazado") { <p class="preserve">@Model.Pago.Instrucciones</p> }
+@if(vencido) { <div class="notice warning">La reserva venció. No envíes dinero. Si ya pagaste, contacta al vendedor con tu número de operación.</div> }
+@if(Model.Pago.Estado == "Reportado") { <div class="notice">Recibimos tu reporte. El vendedor debe verificar el abono antes de confirmar el pago.</div> }
+@if(Model.Pago.Estado == "Confirmado") { <div class="notice success">Pago confirmado. Sigue aquí el estado de preparación.</div> }
+@if(Model.Pago.Estado == "ReembolsoPendiente") { <div class="notice warning">El pedido fue cancelado. La tienda tiene pendiente devolverte el dinero.</div> }
+@if(Model.Pago.Estado == "Reembolsado") { <div class="notice success">Devolución registrada. Referencia: @Model.Pago.ReferenciaReembolso</div> }
+@if(!string.IsNullOrWhiteSpace(Model.Pago.Observacion)) { <div class="notice warning"><strong>Observación:</strong> @Model.Pago.Observacion</div> }
+@if(Model.Pago.ReferenciaCliente != null) { <p class="muted">Operación reportada: @Model.Pago.ReferenciaCliente</p> }
+@if(Model.Estado == "Pendiente" && !vencido && Model.Pago.Metodo != "ContraEntrega" && Model.Pago.Estado is "Pendiente" or "Rechazado") {
+<form asp-action="Accion" method="post"><input type="hidden" name="Id" value="@Model.IdPedido" /><input type="hidden" name="Version" value="@version" /><input type="hidden" name="Accion" value="Reportar" />
+<label>Número de operación<input name="Referencia" maxlength="80" required autocomplete="off" /></label><p class="muted">Envía la referencia después de realizar el pago exacto de @PortalTexto.Dinero(Model.Total).</p><button class="button full">Ya pagué: enviar reporte</button></form> }
+</section>
+@if(Model.Estado == "Pendiente") {
+<section class="panel"><h3>Tu reserva</h3><p>Válida hasta @PortalTexto.Fecha(Model.ReservaHasta), salvo que el vendedor acepte el pedido o revise un pago reportado.</p>
+@if(Model.Pago.Estado is "Pendiente" or "Rechazado") { <form asp-action="Accion" method="post" data-confirm="¿Cancelar el pedido y liberar los productos reservados? Solo continúa si no has enviado dinero."><input type="hidden" name="Id" value="@Model.IdPedido" /><input type="hidden" name="Version" value="@version" /><input type="hidden" name="Accion" value="Cancelar" /><p class="muted">Si ya enviaste dinero, contacta al vendedor antes de cancelar.</p><button class="button outline danger full">Cancelar pedido</button></form> }
+</section> }</aside></div>

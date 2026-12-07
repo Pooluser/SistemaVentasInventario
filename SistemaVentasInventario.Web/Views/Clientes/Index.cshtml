@@ -1,0 +1,12 @@
+@model IEnumerable<Cliente>
+@{ ViewData["Title"] = "Clientes"; }
+<div class="page-heading"><div><h1>Clientes</h1><p>Administración de clientes para el registro de ventas.</p></div><a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Nuevo cliente</a></div>
+<div class="page-card">
+<form method="get" class="row g-2 mb-3"><div class="col-sm-6"><input name="q" value="@ViewBag.Q" class="form-control" placeholder="Nombre o documento..." /></div><div class="col-auto"><button class="btn btn-outline-secondary">Buscar</button></div></form>
+<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Nombre</th><th>Documento</th><th>Teléfono</th><th>Email</th><th>Estado</th><th></th></tr></thead><tbody>
+@foreach (var x in Model)
+{
+<tr><td class="fw-semibold">@x.Nombre</td><td>@x.Documento</td><td>@x.Telefono</td><td>@x.Email</td><td><span class="badge @(x.Estado ? "text-bg-success" : "text-bg-secondary")">@(x.Estado ? "Activo" : "Inactivo")</span></td>
+<td class="text-end"><a asp-action="Edit" asp-route-id="@x.IdCliente" class="btn btn-sm btn-outline-primary">Editar</a> <form asp-action="Toggle" asp-route-id="@x.IdCliente" method="post" class="d-inline"><button class="btn btn-sm btn-outline-secondary">@(x.Estado ? "Desactivar" : "Activar")</button></form></td></tr>
+}
+</tbody></table></div></div>

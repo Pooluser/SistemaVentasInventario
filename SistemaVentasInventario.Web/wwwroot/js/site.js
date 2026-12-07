@@ -1,0 +1,1 @@
+// JavaScript general del sistema.

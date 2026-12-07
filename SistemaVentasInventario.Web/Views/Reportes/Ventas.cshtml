@@ -1,0 +1,15 @@
+@model ReporteVentasViewModel
+@{ ViewData["Title"] = "Reporte de ventas"; }
+<div class="page-heading"><div><h1>Reporte de ventas</h1><p>Consulta por rango de fechas.</p></div></div>
+<div class="page-card mb-3"><form method="get" class="row g-3 align-items-end">
+<div class="col-md-4"><label class="form-label">Desde</label><input type="date" name="desde" value="@Model.Desde.ToString("yyyy-MM-dd")" class="form-control" /></div>
+<div class="col-md-4"><label class="form-label">Hasta</label><input type="date" name="hasta" value="@Model.Hasta.ToString("yyyy-MM-dd")" class="form-control" /></div>
+<div class="col-md-4"><button class="btn btn-primary">Consultar</button> <a asp-action="BajoStock" class="btn btn-outline-secondary">Ver bajo stock</a></div>
+</form></div>
+<div class="page-card"><div class="d-flex justify-content-between mb-3"><h2 class="h5">Resultados</h2><strong>Total válido: S/ @Model.Total.ToString("N2")</strong></div>
+<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Número</th><th>Fecha</th><th>Cliente</th><th>Usuario</th><th>Estado</th><th class="text-end">Total</th></tr></thead><tbody>
+@foreach (var x in Model.Ventas)
+{
+<tr><td><a asp-controller="Ventas" asp-action="Details" asp-route-id="@x.IdVenta">@x.NumeroVenta</a></td><td>@x.Fecha.ToString("dd/MM/yyyy HH:mm")</td><td>@(x.Cliente?.Nombre ?? "Público general")</td><td>@x.Usuario?.NombreCompleto</td><td>@x.Estado</td><td class="text-end">S/ @x.Total.ToString("N2")</td></tr>
+}
+</tbody></table></div></div>

@@ -1,0 +1,4 @@
+@model PedidoCliente
+<section class="panel"><h2>Productos del pedido</h2><div class="table-wrap"><table><thead><tr><th>Producto</th><th>Cantidad</th><th>Precio</th><th>Subtotal</th></tr></thead><tbody>
+@foreach(var d in Model.Detalles.OrderBy(x => x.IdProducto)) { <tr><td><strong>@d.Nombre</strong><small class="block muted">@d.Codigo</small></td><td>@d.Cantidad</td><td>@PortalTexto.Dinero(d.PrecioUnitario)</td><td>@PortalTexto.Dinero(d.Subtotal)</td></tr> }
+</tbody></table></div><div class="total-row"><span>Total del pedido</span><strong>@PortalTexto.Dinero(Model.Total)</strong></div></section>
