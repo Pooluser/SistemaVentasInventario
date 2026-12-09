@@ -1,0 +1,21 @@
+﻿Caso,Escenario,Metodo,Ruta,HTTP_o_evidencia,Resultado,Origen
+PT06-01,Login público,GET,/Account/Login,200,APROBADO,Captura de ejecucion
+PT06-02,Catálogo público PT04,GET,/Portal/Index?buscar=PT04,200,APROBADO,Captura de ejecucion
+PT06-03,Inicio privado,GET,/Inicio/Index,302,APROBADO,Captura de ejecucion
+PT06-04,Dashboard privado,GET,/Home/Index,302,APROBADO,Captura de ejecucion
+PT06-05,Usuarios privados,GET,/Usuarios/Index,302,APROBADO,Captura de ejecucion
+PT06-06,Categorías privadas,GET,/Categorias/Index,302,APROBADO,Captura de ejecucion
+PT06-07,Ventas privadas,GET,/Ventas/Index,302,APROBADO,Captura de ejecucion
+PT06-08,Inventario privado,GET,/Inventario/Index,302,APROBADO,Captura de ejecucion
+PT06-09,Reportes privados,GET,/Reportes/Ventas,302,APROBADO,Captura de ejecucion
+PT06-10,Crear producto privado,GET,/Productos/Create,302,APROBADO,Captura manual
+PT06-11,Gestión portal privada,GET,/PortalGestion/Index,302,APROBADO,Captura manual
+PT06-12,Cuentas clientes privadas,GET,/PortalGestion/Cuentas,302,APROBADO,Captura manual
+PT06-13,Carrito requiere cliente,GET,/Portal/Carrito,302,APROBADO,Captura manual
+PT06-14,Cuenta cliente privada,GET,/PortalCuenta/Index,302,APROBADO,Captura manual
+PT06-15,Login POST sin token CSRF,POST,/Account/Login,400,APROBADO,Captura manual
+PT06-M01,Login de Vendedor,Manual,Inicio de sesión,Permitido (pantalla visible),SATISFACTORIO,Captura manual
+PT06-M02,Restricción a Usuarios,Manual,/Usuarios/Index,Acceso restringido (pantalla visible),SATISFACTORIO,Captura manual
+PT06-M03,Vista Ventas rol Vendedor,Manual,/Ventas/Index,Vista accesible,SATISFACTORIO,Captura manual
+PT06-M04,Vista Productos rol Vendedor,Manual,/Productos/Index,Vista accesible,SATISFACTORIO,Captura manual
+PT06-M05,Reporte Ventas rol Vendedor,Manual,/Reportes/Ventas,Vista accesible,SATISFACTORIO,Captura manual
