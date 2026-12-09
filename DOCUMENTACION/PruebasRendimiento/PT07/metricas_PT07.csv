@@ -1,0 +1,8 @@
+﻿Caso,Validacion,Resultado,Evidencia
+PT07-01,Verificación de base QA y usuarios con roles,APROBADO,Base SistemaVentasDB_InstalacionQA y roles verificados
+PT07-02,Alta de producto ficticio y stock inicial,APROBADO,"IdProducto 62, stock 7"
+PT07-03,Venta de tres unidades,APROBADO,"IdVenta 11, stock 7 a 4"
+PT07-04,Anulación por Vendedor denegada,APROBADO,Venta y stock intactos en 4
+PT07-05,Anulación por Administrador,APROBADO,"Estado Anulada, stock restaurado de 4 a 7"
+PT07-06,Segunda anulación rechazada,APROBADO,"No duplicación de unidades, stock 7"
+PT07-07,Coherencia de movimientos y auditorías,APROBADO,"3 movimientos: 0 a 7, 7 a 4, 4 a 7; 2 auditorías"
